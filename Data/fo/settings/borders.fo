@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fo-input/border-thin, border-medium, border-thick: the widths of the border-width keywords (defaults 1pt, 3pt, 5pt). -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="10pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block border-style="solid" border-width="thin" border-color="#1d4ed8" padding="3mm" space-after="5mm">border-width="thin"</fo:block>
+      <fo:block border-style="solid" border-width="medium" border-color="#1d4ed8" padding="3mm" space-after="5mm">border-width="medium"</fo:block>
+      <fo:block border-style="solid" border-width="thick" border-color="#1d4ed8" padding="3mm">border-width="thick"</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- convert: a command-line tool over the public API - built-in template (chosen by the XML), your own template
+       (TemplateTrust.BuiltIn) or a client's template (TemplateTrust.User, sandboxed), output format, locale, test run,
+       attachments. In Visual Studio pick a launch profile next to the Start button (Properties\launchSettings.json). -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>convert</AssemblyName>
+  </PropertyGroup>
+
+</Project>

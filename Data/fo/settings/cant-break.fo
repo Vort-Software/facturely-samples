@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fo-input/cant-break-before, cant-break-after: characters a line may not break before / after (default: none extra).
+     Here a narrow column of hyphenated words and slashes: with cant-break-after="-/" the lines no longer end after "-" or "/". -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="11pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block-container width="40mm" border="0.5pt solid #d1d5db" padding="1mm">
+        <fo:block>state-of-the-art client/server set-up with read-only and write-once/read-many storage, well-known best-practice check-lists</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

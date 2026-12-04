@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic sample invoice (UBL 2.1, EN 16931). All names are invented; the QR-IBAN CH44 3199 9123 0008 8901 2 and the QR reference
+     21 00000 00003 13947 14300 09017 are the documentation examples of the Swiss QR-bill specification. CHF + QR-IBAN + QR reference ->
+     the built-in template prints a Swiss QR-bill (payment part with receipt). -->
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017</cbc:CustomizationID>
+  <cbc:ID>R-2026-2041</cbc:ID>
+  <cbc:IssueDate>2026-11-05</cbc:IssueDate>
+  <cbc:DueDate>2026-12-05</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>CHF</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>Facility Bern</cbc:BuyerReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cac:PartyName><cbc:Name>Alpenblick Services AG</cbc:Name></cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:StreetName>Musterweg 21</cbc:StreetName>
+        <cbc:CityName>Luzern</cbc:CityName>
+        <cbc:PostalZone>6003</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>CH</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme><cbc:CompanyID>CHE-109.322.551 MWST</cbc:CompanyID><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>
+      <cac:PartyLegalEntity><cbc:RegistrationName>Alpenblick Services AG</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cac:PostalAddress>
+        <cbc:StreetName>Beispielgasse 8</cbc:StreetName>
+        <cbc:CityName>Bern</cbc:CityName>
+        <cbc:PostalZone>3011</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>CH</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity><cbc:RegistrationName>Tailspin Immobilien GmbH</cbc:RegistrationName></cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:Delivery><cbc:ActualDeliveryDate>2026-10-31</cbc:ActualDeliveryDate></cac:Delivery>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+    <cbc:PaymentID>21 00000 00003 13947 14300 09017</cbc:PaymentID>
+    <cac:PayeeFinancialAccount><cbc:ID>CH4431999123000889012</cbc:ID></cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:PaymentTerms><cbc:Note>30 days net</cbc:Note></cac:PaymentTerms>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="CHF">72.90</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="CHF">900.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="CHF">72.90</cbc:TaxAmount>
+      <cac:TaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>8.1</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="CHF">900.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="CHF">900.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="CHF">972.90</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="CHF">972.90</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="MON">3</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="CHF">900.00</cbc:LineExtensionAmount>
+    <cac:Item>
+      <cbc:Name>Building maintenance, Aug - Oct</cbc:Name>
+      <cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>8.1</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>
+    </cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="CHF">300.00</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

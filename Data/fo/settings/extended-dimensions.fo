@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fo-input/extended-dimensions: width / height on fo:block.
+     false (default): ignored, as XSL 1.1 says (a block takes the width of its container); true: the block gets that size. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="10pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block width="60mm" height="25mm" background-color="#dbeafe" border="0.5pt solid #1d4ed8" padding="2mm">fo:block width="60mm" height="25mm"</fo:block>
+      <fo:block space-before="4mm">Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

@@ -1,0 +1,12 @@
+<Project>
+
+  <!-- Every sample gets the shared helper (Common/Sample.cs), the sample invoices (Data) and templates (Templates) next to its
+       executable, so it runs the same from Visual Studio, from "dotnet run" and from the build output folder. -->
+
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Common\Sample.cs" Link="Common\Sample.cs" />
+    <None Include="$(MSBuildThisFileDirectory)Data\**\*" Link="Data\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(MSBuildThisFileDirectory)Templates\**\*" Link="Templates\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

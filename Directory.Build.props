@@ -1,0 +1,35 @@
+<Project>
+
+  <!-- Settings shared by every sample project.
+
+       Target framework: .NET 10 (LTS). For .NET 8 change SampleTargetFramework below to net8.0, or build with
+         dotnet build -p:SampleTargetFramework=net8.0
+       Facturely.XmlServer ships for both (lib/net8.0, lib/net10.0).
+
+       Package version: "*-*" takes the highest Facturely.XmlServer found (release candidates included; see nuget.config). Pin it when you
+       copy a sample into your own project, e.g. Version="1.0.1". -->
+
+  <PropertyGroup>
+    <SampleTargetFramework Condition="'$(SampleTargetFramework)' == ''">net10.0</SampleTargetFramework>
+    <TargetFramework>$(SampleTargetFramework)</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <FacturelyXmlServerVersion>*-*</FacturelyXmlServerVersion>
+    <!-- the .NET 8 runtime is out of support: let a net8.0 build run on a newer runtime when 8.0 is not installed -->
+    <RollForward>Major</RollForward>
+    <NoWarn>$(NoWarn);NU1603</NoWarn>
+    <!-- Garbage collector of the sample hosts (their runtimeconfig.json; the library sets nothing - it is the host's choice): the
+         server collector with DATAS (dynamic adaptation: it starts with one heap and adds heaps under load, .NET 9+ default for the
+         server collector, explicit here for .NET 8). A conversion allocates a lot of short-lived memory; the workstation collector
+         pauses every conversion of the process. 30 business documents, 4 conversions at a time, .NET 10: 11.3 -> 4.4 s, peak memory
+         0.6 -> 1.0 GB (README "Throughput"). Copy these two lines into your own console / worker / service project. -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <GarbageCollectionAdaptationMode>1</GarbageCollectionAdaptationMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Facturely.XmlServer" Version="$(FacturelyXmlServerVersion)" />
+  </ItemGroup>
+
+</Project>

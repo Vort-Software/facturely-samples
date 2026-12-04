@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fo-input/fit-text: text that does not fit its box. false (default): it runs out of the box (here cut off by overflow="hidden");
+     true: it is squeezed to fit. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="10pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block-container width="62mm" height="8mm" overflow="hidden" border="0.5pt solid #d1d5db">
+        <fo:block font-size="12pt" wrap-option="no-wrap">A line a little too long for its box of 62 mm</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

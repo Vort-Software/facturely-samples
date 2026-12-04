@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Minimal ASP.NET Core service: FacturelyService as a DI singleton, POST an invoice XML, get the PDF back; errors as
+       ProblemDetails (RFC 9457). -->
+
+  <PropertyGroup>
+    <AssemblyName>WebApi</AssemblyName>
+  </PropertyGroup>
+
+</Project>

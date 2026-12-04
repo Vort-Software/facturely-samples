@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- general-input/px-per-inch: the size of the px unit (default 96 px per inch, as CSS). The bar is 300px wide:
+     79.4 mm at 96, 105.8 mm at 72. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="10pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block-container width="300px" height="10mm" background-color="#1d4ed8"><fo:block color="white" padding="2mm">width="300px"</fo:block></fo:block-container>
+      <fo:block-container width="100mm" height="2mm" background-color="#9ca3af" space-before="2mm"><fo:block/></fo:block-container>
+      <fo:block font-size="8pt">grey ruler: 100 mm</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

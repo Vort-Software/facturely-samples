@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A ready XSL-FO document (no template, no XSLT) with a logo next to it: src="logo.png" resolves from the folder of this file
+     (the resources folder). All names are invented. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Arial" font-size="10.5pt">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A4" page-width="210mm" page-height="297mm" margin="20mm 22mm">
+      <fo:region-body margin-top="22mm" margin-bottom="12mm"/>
+      <fo:region-before extent="18mm"/>
+      <fo:region-after extent="10mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A4">
+    <fo:static-content flow-name="xsl-region-before">
+      <fo:block><fo:external-graphic src="url('logo.png')" content-width="30mm"/></fo:block>
+    </fo:static-content>
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block text-align="end" font-size="8pt" color="#666666">Northwind Labs GmbH · Lindenallee 12 · 20095 Hamburg · page <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-size="8pt" color="#666666" space-after="6mm">Northwind Labs GmbH · Lindenallee 12 · 20095 Hamburg</fo:block>
+      <fo:block>Contoso Retail SARL</fo:block>
+      <fo:block>12 rue des Exemples</fo:block>
+      <fo:block space-after="12mm">69002 Lyon, France</fo:block>
+      <fo:block text-align="end" space-after="8mm">Hamburg, 18 November 2026</fo:block>
+      <fo:block font-size="14pt" font-weight="bold" color="#1F4E79" space-after="5mm">Your order PO-2026-310</fo:block>
+      <fo:block space-after="3mm">Dear Ms Example,</fo:block>
+      <fo:block space-after="3mm" text-align="justify">thank you for your order. The sensor kits leave our warehouse on 20 November;
+        the remote installation support is scheduled with your team for the following week. The invoice follows as a
+        separate e-invoice.</fo:block>
+      <fo:table width="100%" table-layout="fixed" space-before="4mm" space-after="6mm" border-bottom="0.5pt solid #1F4E79">
+        <fo:table-column column-width="60%"/><fo:table-column column-width="15%"/><fo:table-column column-width="25%"/>
+        <fo:table-header font-weight="bold" color="#FFFFFF" background-color="#1F4E79">
+          <fo:table-row>
+            <fo:table-cell padding="2mm"><fo:block>Item</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm"><fo:block text-align="end">Qty</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm"><fo:block text-align="end">Delivery</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-header>
+        <fo:table-body>
+          <fo:table-row>
+            <fo:table-cell padding="2mm"><fo:block>Sensor kit, model S-40</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm"><fo:block text-align="end">3</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm"><fo:block text-align="end">20 Nov 2026</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row background-color="#F2F6FA">
+            <fo:table-cell padding="2mm"><fo:block>Remote installation support</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm"><fo:block text-align="end">2 h</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm"><fo:block text-align="end">week 48</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-body>
+      </fo:table>
+      <fo:block space-after="10mm">Kind regards,</fo:block>
+      <fo:block>Mia Example</fo:block>
+      <fo:block font-size="9pt" color="#666666">Customer care</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

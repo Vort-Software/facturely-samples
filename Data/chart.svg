@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A ready SVG image (no template): one PDF page of the image's size. Invented figures. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+  <rect width="480" height="300" fill="#FFFFFF"/>
+  <text x="24" y="36" font-family="Arial" font-size="20" font-weight="bold" fill="#1F4E79">Invoices per month</text>
+  <g font-family="Arial" font-size="12" fill="#333333">
+    <line x1="40" y1="260" x2="460" y2="260" stroke="#999999"/>
+    <rect x="60" y="170" width="40" height="90" fill="#1F4E79"/><text x="64" y="280">Jul</text>
+    <rect x="130" y="140" width="40" height="120" fill="#1F4E79"/><text x="133" y="280">Aug</text>
+    <rect x="200" y="150" width="40" height="110" fill="#1F4E79"/><text x="203" y="280">Sep</text>
+    <rect x="270" y="110" width="40" height="150" fill="#2E75B6"/><text x="275" y="280">Oct</text>
+    <rect x="340" y="80" width="40" height="180" fill="#2E75B6"/><text x="343" y="280">Nov</text>
+    <text x="345" y="72">412</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+{
+  "profiles": {
+    "1. Built-in template (UBL, German)": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-ubl.xml out\\builtin-de.pdf -lang de -culture de-DE",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "2. Built-in template, PDF/A-3b with the UBL XML": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-ubl.xml out\\builtin-pdfa3.pdf -format pdfa-3b+xml",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "3. Built-in template, Factur-X (CII), accessible": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-cii.xml out\\facturx-ua.pdf -format facturx+ua -lang de -culture de-DE",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "4. Own template (trusted)": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-ubl.xml out\\own.pdf -own ..\\Templates\\own-invoice.xsl",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "5. Foreign template (sandbox)": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-ubl.xml out\\foreign.pdf -foreign ..\\Templates\\foreign-invoice.xsl",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "6. Foreign template reading a server file (refused)": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-ubl.xml out\\unsafe.pdf -foreign ..\\Templates\\foreign-unsafe-document.xsl",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "7. Test run (no license needed)": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\invoice-ubl.xml out\\testrun.pdf -foreign ..\\Templates\\foreign-invoice.xsl -test",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "8. Output formats for an invoice": {
+      "commandName": "Project",
+      "commandLineArgs": "formats ..\\Data\\invoice-cii.xml",
+      "workingDirectory": "$(ProjectDir)"
+    },
+    "9. Order-X (CIO purchase order)": {
+      "commandName": "Project",
+      "commandLineArgs": "..\\Data\\order-cio.xml out\\orderx.pdf -format orderx",
+      "workingDirectory": "$(ProjectDir)"
+    }
+  }
+}

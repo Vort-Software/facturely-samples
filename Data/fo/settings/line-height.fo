@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fo-input/line-height: the factor of line-height="normal" (0.8 - 1.5, default 1). The same text takes more or less room. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="10pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block line-height="normal" space-after="2mm">Paragraph 1. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 2. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 3. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 4. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 5. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 6. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 7. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 8. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 9. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 10. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 11. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+      <fo:block line-height="normal" space-after="2mm">Paragraph 12. Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

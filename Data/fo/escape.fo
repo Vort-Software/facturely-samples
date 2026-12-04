@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An XSL-FO document that tries to read images OUTSIDE its resources folder: a parent folder (../), an absolute path built by the
+     sample (replaced at run time), and the network. As TemplateTrust.User none of them is read - each comes back as a warning of
+     kind "resource"; the same document as TemplateTrust.BuiltIn (your own content) reads the files like the engine does. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Arial" font-size="11pt">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A4" page-width="210mm" page-height="297mm" margin="20mm"><fo:region-body/></fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A4">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block space-after="4mm">Inside the folder: <fo:external-graphic src="url('logo.png')" content-width="25mm"/></fo:block>
+      <fo:block space-after="4mm">Parent folder: <fo:external-graphic src="url('../outside-logo.png')" content-width="25mm"/></fo:block>
+      <fo:block space-after="4mm">Absolute path: <fo:external-graphic src="url('ABSOLUTE_PATH')" content-width="25mm"/></fo:block>
+      <fo:block space-after="4mm">Network: <fo:external-graphic src="url('http://127.0.0.1:9/logo.png')" content-width="25mm"/></fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

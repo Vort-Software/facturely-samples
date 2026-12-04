@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fo-input/fixed-container-reference: where absolute-position="fixed" is measured from.
+     page-margins (default): from the page inside its margins; page: from the sheet edges (as XSL 1.1 and Apache FOP). -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5" font-family="Arial" font-size="10pt">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block-container absolute-position="fixed" top="0mm" left="0mm" width="50mm" height="12mm" background-color="#1d4ed8">
+        <fo:block color="white" font-weight="bold" padding="3mm">fixed, top="0" left="0"</fo:block>
+      </fo:block-container>
+      <fo:block margin-top="20mm">The blue box is placed with absolute-position="fixed" at top="0mm" left="0mm". The page has 20 mm margins.</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

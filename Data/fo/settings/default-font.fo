@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- fonts/font-family, fonts/font-size: the font of text that names none (defaults Arial, 10 pt). This file names no font. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A5" page-width="148mm" page-height="210mm" margin="20mm">
+      <fo:region-body/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A5">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block space-after="3mm">This text names no font-family and no font-size.</fo:block>
+      <fo:block>Each setting changes one rule of the layout. Run the sample, open the two PDFs it writes for this file side by side and compare them.</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>
