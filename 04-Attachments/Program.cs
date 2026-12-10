@@ -22,7 +22,7 @@ ConvertResult r = await service.ConvertAsync(ubl, invoice, new ConvertOptions
 	},
 });
 if (Sample.Report("pdfa-3b", r)) Sample.Write("attachments-own.pdf", r.Pdf, "attached: " + string.Join(", ", r.Attachments));
-Sample.Expect(r.Success && r.Attachments.Contains("timesheet.csv") && r.Attachments.Contains("terms.txt"), "own files attached");
+Sample.ExpectLicensed(r.Success && r.Attachments.Contains("timesheet.csv") && r.Attachments.Contains("terms.txt"), "own files attached");
 
 // --- 2. The invoice XML inside the PDF. For UBL use the formats pdfa-3b+xml / pdfa-3a+ua+xml (invoice.xml, relationship Source);
 // for CII the e-invoice format is facturx (factur-x.xml, Alternative, with the Factur-X metadata). EmbedSourceXml adds the source
@@ -30,12 +30,12 @@ Sample.Expect(r.Success && r.Attachments.Contains("timesheet.csv") && r.Attachme
 Sample.Title("UBL XML inside a PDF/A-3b (pdfa-3b+xml)");
 r = await service.ConvertAsync(ubl, invoice, "pdfa-3b+xml");
 if (Sample.Report("pdfa-3b+xml", r)) Sample.Write("attachments-pdfa3-xml.pdf", r.Pdf, "attached: " + string.Join(", ", r.Attachments));
-Sample.Expect(r.Success && r.Attachments.Contains("invoice.xml"), "invoice.xml embedded");
+Sample.ExpectLicensed(r.Success && r.Attachments.Contains("invoice.xml"), "invoice.xml embedded");
 
 Sample.Title("Factur-X (CII XML embedded as factur-x.xml)");
 r = await service.ConvertAsync(service.GetBuiltInTemplate(InvoiceSyntax.Cii), Sample.Data("invoice-cii.xml"), "facturx");
 if (Sample.Report("facturx", r)) Sample.Write("attachments-facturx.pdf", r.Pdf, "attached: " + string.Join(", ", r.Attachments));
-Sample.Expect(r.Success && r.Attachments.Any(a => a.EndsWith(".xml")), "the CII XML embedded");
+Sample.ExpectLicensed(r.Success && r.Attachments.Any(a => a.EndsWith(".xml")), "the CII XML embedded");
 
 Sample.Title("EmbedSourceXml with a plain PDF");
 r = await service.ConvertAsync(ubl, invoice, new ConvertOptions { Format = "pdf", EmbedSourceXml = true });
@@ -50,7 +50,7 @@ foreach (var (format, include) in new[] { ("pdf", (bool?)null), ("pdf", (bool?)t
 	Sample.Report(format, r);
 	Console.WriteLine("  attached: " + (r.Attachments.Count == 0 ? "(nothing)" : string.Join(", ", r.Attachments)));
 	bool expected = include ?? format != "pdf";
-	Sample.Expect(r.Success && r.Attachments.Contains("timesheet-november.csv") == expected, "invoice attachment " + (expected ? "embedded" : "not embedded"));
+	Sample.ExpectLicensed(r.Success && r.Attachments.Contains("timesheet-november.csv") == expected, "invoice attachment " + (expected ? "embedded" : "not embedded"));
 }
 
 // --- 3b. The invoice names its attachment by a relative path instead of carrying it as base64
@@ -63,13 +63,13 @@ byte[] byReference = Sample.Data("invoice-ubl-ref.xml");
 Sample.Title("invoice attachment by reference, ResourcesPath = the Data folder");
 r = await service.ConvertAsync(ubl, byReference, new ConvertOptions { Format = "pdfa-3b", ResourcesPath = Path.GetDirectoryName(Sample.DataFile("timesheet.csv")) });
 if (Sample.Report("pdfa-3b + ResourcesPath", r)) Sample.Write("attachments-by-reference.pdf", r.Pdf, "attached: " + string.Join(", ", r.Attachments));
-Sample.Expect(r.Success && r.Attachments.Contains("timesheet.csv") && r.AttachmentLinks.Count == 0, "the referenced file embedded");
+Sample.ExpectLicensed(r.Success && r.Attachments.Contains("timesheet.csv") && r.AttachmentLinks.Count == 0, "the referenced file embedded");
 
 Sample.Title("invoice attachment by reference, no ResourcesPath");
 r = await service.ConvertAsync(ubl, byReference, new ConvertOptions { Format = "pdfa-3b" });
 Sample.Report("pdfa-3b", r);
 Console.WriteLine("  attached: " + (r.Attachments.Count == 0 ? "(nothing)" : string.Join(", ", r.Attachments)) + "; links: " + string.Join(", ", r.AttachmentLinks));
-Sample.Expect(r.Success && !r.Attachments.Contains("timesheet.csv") && r.AttachmentLinks.Contains("timesheet.csv") && r.Warnings.Any(w => w.Kind == "attachment"), "a link and a warning without the folder");
+Sample.ExpectLicensed(r.Success && !r.Attachments.Contains("timesheet.csv") && r.AttachmentLinks.Contains("timesheet.csv") && r.Warnings.Any(w => w.Kind == "attachment"), "a link and a warning without the folder");
 
 // --- 4. A document of several invoices: add files any time before Save; a refusal comes back as a TemplateError.
 Sample.Title("CreateDocument + AddAttachment");
@@ -89,6 +89,6 @@ using (PdfDocumentBuilder doc = service.CreateDocument("pdfa-3b"))
 Sample.Title("accessible PDF with an attachment");
 r = await service.ConvertAsync(ubl, invoice, new ConvertOptions { Format = "pdfua-1", Attachments = new[] { new PdfAttachment("terms.txt", Sample.Data("terms.txt")) } });
 if (Sample.Report("pdfua-1", r)) Sample.Write("attachments-pdfua1.pdf", r.Pdf, "attached: " + string.Join(", ", r.Attachments));
-Sample.Expect(r.Success && r.Attachments.Contains("terms.txt"), "pdfua-1 carries the attachment");
+Sample.ExpectLicensed(r.Success && r.Attachments.Contains("terms.txt"), "pdfua-1 carries the attachment");
 
 return Sample.ExitCode;

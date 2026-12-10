@@ -6,6 +6,7 @@ static class Sample
 {
 	static string outDir;
 	static int failures;
+	static bool evaluation;
 
 	/// <summary>
 	/// The service of a sample. In an application create ONE FacturelyService per process and share it (it is thread-safe and
@@ -30,6 +31,7 @@ static class Sample
 			// service never sees content from end users.
 			DefaultTrust = defaultTrust,
 		});
+		evaluation = service.Evaluation;
 		Console.WriteLine("license: " + (service.Evaluation ? "EVALUATION (watermark)" : "edition " + service.Edition) +
 			(service.LicenseExpires.HasValue && service.LicenseExpires.Value != DateTime.MaxValue
 				? ", expires " + service.LicenseExpires.Value.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : "") +
@@ -103,6 +105,18 @@ static class Sample
 			failures++;
 			Console.WriteLine("  UNEXPECTED: " + what);
 		}
+	}
+
+	/// <summary>
+	/// A check of something the evaluation output leaves out (embedded files and e-invoice XML, signatures, PDF/A / PDF/UA
+	/// conformance): without a valid license key it is only reported, with one it counts like <see cref="Expect"/>.
+	/// </summary>
+	public static void ExpectLicensed(bool ok, string what)
+	{
+		if (!ok && evaluation)
+			Console.WriteLine("  evaluation: " + what + " - not in the evaluation output, needs a license key");
+		else
+			Expect(ok, what);
 	}
 
 	public static int ExitCode

@@ -53,7 +53,7 @@ ConvertResult sealedPdf = await service.ConvertAsync(service.GetBuiltInTemplate(
 	Signature = new PdfSignature(vault, new SignatureOptions { Reason = "Issued by Woodgrove Office Furniture", SignerName = "Billing service" }),
 });
 if (Sample.Report("facturx + signature", sealedPdf)) Sample.Write("signed-vault-facturx.pdf", sealedPdf.Pdf, "the vault was asked " + vault.Calls + " time(s)");
-Sample.Expect(sealedPdf.Success && vault.Calls == 1, "signed through the vault");
+Sample.ExpectLicensed(sealedPdf.Success && vault.Calls == 1, "signed through the vault");
 
 // Levels BaselineT / LT / LTA add an RFC 3161 time-stamp (SignatureOptions.TimestampUrl) and validation data - they need
 // network access to your time-stamp authority. A test run is encrypted and is never signed; the page-by-page mode cannot sign.

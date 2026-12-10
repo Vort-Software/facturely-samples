@@ -1,5 +1,7 @@
 # Facturely.XmlServer samples
 
+[![NuGet](https://img.shields.io/nuget/v/Facturely.XmlServer)](https://www.nuget.org/packages/Facturely.XmlServer)
+
 Runnable examples for [Facturely.XmlServer](https://facturely.io), the .NET 8 / .NET 10 library that turns e-invoices (UBL, CII,
 CIO), XML + XSLT, XSL-FO and SVG into PDF, PDF/A, PDF/UA and Factur-X on Windows, Linux and macOS.
 
@@ -11,8 +13,9 @@ PDFs, page-by-page output, PNG previews, a minimal ASP.NET Core service, and the
 
 - .NET SDK 10 (or 8; see *Target framework* below). Visual Studio 2022 17.14+ / 2026, Rider or VS Code, or just the `dotnet` CLI.
 - Internet access for the first restore: `Facturely.XmlServer` and its few Microsoft dependencies come from nuget.org
-  (`dotnet add package Facturely.XmlServer` in your own project). To try a package you received as a file (a release candidate, for
-  example), put the `.nupkg` into `packages/`: `nuget.config` looks there first. Behind a proxy, add your nuget.org mirror to
+  (`dotnet add package Facturely.XmlServer` in your own project; [nuget.org/packages/Facturely.XmlServer](https://www.nuget.org/packages/Facturely.XmlServer)).
+  To try a package you received as a file (a release candidate, for example), put the `.nupkg` into `packages/` and build with
+  `-p:FacturelyXmlServerVersion=<its version>`. Behind a proxy, add your nuget.org mirror to
   `nuget.config`.
 - Fonts: see *Fonts* below.
 
@@ -25,7 +28,8 @@ dotnet run
 ```
 
 Every console sample writes its output to `out/` under the current folder and prints what it did; the exit code is 0 when everything
-went as the sample expects. Common options (all optional): `--license KEY`, `--fonts DIR`, `--out DIR`. In Visual Studio open
+went as the sample expects. Without a license key some checks print `evaluation: ... needs a license key` instead: the evaluation
+output leaves out embedded files, e-invoice XML, signatures and PDF/A / PDF/UA conformance (see *License key*). Common options (all optional): `--license KEY`, `--fonts DIR`, `--out DIR`. In Visual Studio open
 `FacturelyXmlServer.Samples.sln`, set a project as the startup project and press F5; `01-Convert` has launch profiles (the drop-down
 next to the Start button).
 

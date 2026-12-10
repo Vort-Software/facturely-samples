@@ -6,8 +6,9 @@
          dotnet build -p:SampleTargetFramework=net8.0
        Facturely.XmlServer ships for both (lib/net8.0, lib/net10.0).
 
-       Package version: "*-*" takes the highest Facturely.XmlServer found (release candidates included; see nuget.config). Pin it when you
-       copy a sample into your own project, e.g. Version="1.0.1". -->
+       Package version: "1.*" takes the newest released 1.x Facturely.XmlServer from nuget.org (or packages/, see nuget.config). To try a
+       release candidate: dotnet build -p:FacturelyXmlServerVersion=1.0.2-rc.1. Pin an exact version in your own project, e.g.
+       Version="1.0.1". -->
 
   <PropertyGroup>
     <SampleTargetFramework Condition="'$(SampleTargetFramework)' == ''">net10.0</SampleTargetFramework>
@@ -15,7 +16,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <FacturelyXmlServerVersion>*-*</FacturelyXmlServerVersion>
+    <FacturelyXmlServerVersion Condition="'$(FacturelyXmlServerVersion)' == ''">1.*</FacturelyXmlServerVersion>
     <!-- the .NET 8 runtime is out of support: let a net8.0 build run on a newer runtime when 8.0 is not installed -->
     <RollForward>Major</RollForward>
     <NoWarn>$(NoWarn);NU1603</NoWarn>
