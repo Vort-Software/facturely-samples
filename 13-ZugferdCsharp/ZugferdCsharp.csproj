@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ZugferdCsharpSample</AssemblyName>
+    <!-- ZUGFeRD-csharp is marked as deprecated on nuget.org since December 2026 (no further maintenance, Apache-2.0); the version is
+         pinned on purpose: this sample shows how to keep the XML code you have. -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ZUGFeRD-csharp" Version="18.0.1" />
+  </ItemGroup>
+
+</Project>
