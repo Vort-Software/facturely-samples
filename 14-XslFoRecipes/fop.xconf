@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Apache FOP 2.10 configuration used for the articles' samples: Arial from the Windows fonts folder, embedded as a subset -->
+<fop version="1.0">
+  <renderers>
+    <renderer mime="application/pdf">
+      <fonts>
+        <font embed-url="file:///C:/Windows/Fonts/arial.ttf" kerning="yes">
+          <font-triplet name="Arial" style="normal" weight="normal"/>
+        </font>
+        <font embed-url="file:///C:/Windows/Fonts/arialbd.ttf" kerning="yes">
+          <font-triplet name="Arial" style="normal" weight="bold"/>
+        </font>
+        <font embed-url="file:///C:/Windows/Fonts/ariali.ttf" kerning="yes">
+          <font-triplet name="Arial" style="italic" weight="normal"/>
+        </font>
+      </fonts>
+    </renderer>
+  </renderers>
+</fop>

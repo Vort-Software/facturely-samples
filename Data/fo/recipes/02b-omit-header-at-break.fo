@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Arial" font-size="9pt" xml:lang="en">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="page" page-width="148mm" page-height="210mm" margin="10mm 14mm">
+      <fo:region-body margin-bottom="10mm"/>
+      <fo:region-after extent="7mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="page">
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block font-size="8pt" text-align="center">Page <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-size="16pt" font-weight="bold" space-after="4mm">Payments received, November 2026</fo:block>
+      <fo:block space-after="6mm">Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock.</fo:block>
+      <fo:table width="100%" table-layout="fixed" border-collapse="separate" table-omit-header-at-break="true">
+        <fo:table-column column-width="30%"/>
+        <fo:table-column column-width="40%"/>
+        <fo:table-column column-width="30%"/>
+        <fo:table-header>
+          <fo:table-row>
+            <fo:table-cell number-columns-spanned="3" padding="0.8mm">
+              <fo:block font-weight="bold" font-size="10pt">Payments<fo:retrieve-table-marker retrieve-class-name="cont"
+                  retrieve-position-within-table="first-starting" retrieve-boundary-within-table="table-fragment"/></fo:block>
+            </fo:table-cell>
+          </fo:table-row>
+          <fo:table-row font-weight="bold" background-color="#E8E8E8">
+            <fo:table-cell padding="0.8mm"><fo:block>Date</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>Invoice</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">Amount (EUR)</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-header>
+        <fo:table-footer>
+          <fo:table-row border-top="0.5pt solid black">
+            <fo:table-cell number-columns-spanned="3" padding="0.8mm">
+              <fo:block text-align="end" font-weight="bold"><fo:retrieve-table-marker retrieve-class-name="subtotal"
+                  retrieve-position-within-table="last-ending" retrieve-boundary-within-table="table-fragment"/></fo:block>
+            </fo:table-cell>
+          </fo:table-row>
+        </fo:table-footer>
+        <fo:table-body>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont"></fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 52.19</fo:marker>
+              <fo:block>2026-11-02</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4101</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">52.19</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 141.57</fo:marker>
+              <fo:block>2026-11-03</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4102</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">89.38</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 178.14</fo:marker>
+              <fo:block>2026-11-04</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4103</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">36.57</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 251.90</fo:marker>
+              <fo:block>2026-11-05</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4104</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">73.76</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 272.85</fo:marker>
+              <fo:block>2026-11-06</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4105</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">20.95</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 330.99</fo:marker>
+              <fo:block>2026-11-07</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4106</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">58.14</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 426.32</fo:marker>
+              <fo:block>2026-11-08</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4107</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">95.33</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 468.84</fo:marker>
+              <fo:block>2026-11-09</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4108</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">42.52</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 548.55</fo:marker>
+              <fo:block>2026-11-10</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4109</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">79.71</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 575.45</fo:marker>
+              <fo:block>2026-11-11</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4110</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">26.90</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 639.54</fo:marker>
+              <fo:block>2026-11-12</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4111</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">64.09</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 740.82</fo:marker>
+              <fo:block>2026-11-13</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4112</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">101.28</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 789.29</fo:marker>
+              <fo:block>2026-11-14</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4113</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">48.47</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 874.95</fo:marker>
+              <fo:block>2026-11-15</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4114</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">85.66</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 907.80</fo:marker>
+              <fo:block>2026-11-16</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4115</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">32.85</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 977.84</fo:marker>
+              <fo:block>2026-11-17</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4116</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">70.04</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 995.07</fo:marker>
+              <fo:block>2026-11-18</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4117</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">17.23</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,049.49</fo:marker>
+              <fo:block>2026-11-19</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4118</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">54.42</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,141.10</fo:marker>
+              <fo:block>2026-11-20</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4119</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">91.61</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,179.90</fo:marker>
+              <fo:block>2026-11-21</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4120</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">38.80</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,255.89</fo:marker>
+              <fo:block>2026-11-22</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4121</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">75.99</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,279.07</fo:marker>
+              <fo:block>2026-11-23</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4122</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">23.18</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,339.44</fo:marker>
+              <fo:block>2026-11-24</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4123</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">60.37</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,437.00</fo:marker>
+              <fo:block>2026-11-25</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4124</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">97.56</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,481.75</fo:marker>
+              <fo:block>2026-11-26</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4125</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">44.75</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,563.69</fo:marker>
+              <fo:block>2026-11-27</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4126</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">81.94</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,592.82</fo:marker>
+              <fo:block>2026-11-28</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4127</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">29.13</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,659.14</fo:marker>
+              <fo:block>2026-11-01</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4128</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">66.32</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,762.65</fo:marker>
+              <fo:block>2026-11-02</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4129</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">103.51</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,813.35</fo:marker>
+              <fo:block>2026-11-03</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4130</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">50.70</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,901.24</fo:marker>
+              <fo:block>2026-11-04</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4131</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">87.89</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 1,936.32</fo:marker>
+              <fo:block>2026-11-05</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4132</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">35.08</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,008.59</fo:marker>
+              <fo:block>2026-11-06</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4133</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">72.27</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,028.05</fo:marker>
+              <fo:block>2026-11-07</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4134</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">19.46</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,084.70</fo:marker>
+              <fo:block>2026-11-08</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4135</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">56.65</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,178.54</fo:marker>
+              <fo:block>2026-11-09</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4136</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">93.84</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,219.57</fo:marker>
+              <fo:block>2026-11-10</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4137</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">41.03</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,297.79</fo:marker>
+              <fo:block>2026-11-11</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4138</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">78.22</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,323.20</fo:marker>
+              <fo:block>2026-11-12</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4139</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">25.41</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,385.80</fo:marker>
+              <fo:block>2026-11-13</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4140</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">62.60</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,485.59</fo:marker>
+              <fo:block>2026-11-14</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4141</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">99.79</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,532.57</fo:marker>
+              <fo:block>2026-11-15</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4142</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">46.98</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,616.74</fo:marker>
+              <fo:block>2026-11-16</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4143</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">84.17</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,648.10</fo:marker>
+              <fo:block>2026-11-17</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4144</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">31.36</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Carried forward: 2,716.65</fo:marker>
+              <fo:block>2026-11-18</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4145</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">68.55</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="0.8mm">
+              <fo:marker marker-class-name="cont">&#160;(continued)</fo:marker>
+              <fo:marker marker-class-name="subtotal">Total: 2,732.39</fo:marker>
+              <fo:block>2026-11-19</fo:block>
+            </fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block>INV-4146</fo:block></fo:table-cell>
+            <fo:table-cell padding="0.8mm"><fo:block text-align="end">15.74</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-body>
+      </fo:table>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

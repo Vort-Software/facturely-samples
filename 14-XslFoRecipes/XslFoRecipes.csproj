@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>XslFoRecipes</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="fop.xconf" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

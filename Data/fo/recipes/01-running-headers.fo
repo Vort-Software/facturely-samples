@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Arial" font-size="9pt" xml:lang="en">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="page" page-width="148mm" page-height="210mm" margin="10mm 14mm">
+      <fo:region-body margin-top="12mm" margin-bottom="10mm"/>
+      <fo:region-before extent="9mm"/>
+      <fo:region-after extent="7mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="page">
+    <fo:static-content flow-name="xsl-region-before">
+      <fo:block font-size="8pt" text-align-last="justify" border-bottom="0.5pt solid #808080" padding-bottom="1mm">
+        <fo:inline font-weight="bold"><fo:retrieve-marker retrieve-class-name="section"
+            retrieve-position="first-including-carryover" retrieve-boundary="page-sequence"/></fo:inline>
+        <fo:leader leader-pattern="space"/>
+        Entries <fo:inline><fo:retrieve-marker retrieve-class-name="entry" retrieve-position="first-starting-within-page"/></fo:inline>
+        to <fo:inline><fo:retrieve-marker retrieve-class-name="entry" retrieve-position="last-ending-within-page"/></fo:inline>
+      </fo:block>
+    </fo:static-content>
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block font-size="8pt" text-align="center">Page <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-size="16pt" font-weight="bold">Monthly operations report</fo:block>
+      <fo:block>
+        <fo:marker marker-class-name="section">1 Revenue</fo:marker>
+        <fo:block font-size="12pt" font-weight="bold" space-before="5mm" space-after="2mm">1 Revenue</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-101</fo:marker><fo:inline font-weight="bold">E-101. </fo:inline>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-102</fo:marker><fo:inline font-weight="bold">E-102. </fo:inline>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-103</fo:marker><fo:inline font-weight="bold">E-103. </fo:inline>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-104</fo:marker><fo:inline font-weight="bold">E-104. </fo:inline>System did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-105</fo:marker><fo:inline font-weight="bold">E-105. </fo:inline>The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-106</fo:marker><fo:inline font-weight="bold">E-106. </fo:inline>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-107</fo:marker><fo:inline font-weight="bold">E-107. </fo:inline>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-108</fo:marker><fo:inline font-weight="bold">E-108. </fo:inline>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-109</fo:marker><fo:inline font-weight="bold">E-109. </fo:inline>System did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the.</fo:block>
+      </fo:block>
+      <fo:block>
+        <fo:marker marker-class-name="section">2 Costs</fo:marker>
+        <fo:block font-size="12pt" font-weight="bold" space-before="5mm" space-after="2mm">2 Costs</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-110</fo:marker><fo:inline font-weight="bold">E-110. </fo:inline>The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-111</fo:marker><fo:inline font-weight="bold">E-111. </fo:inline>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-112</fo:marker><fo:inline font-weight="bold">E-112. </fo:inline>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the.</fo:block>
+      </fo:block>
+      <fo:block>
+        <fo:marker marker-class-name="section">3 Staff</fo:marker>
+        <fo:block font-size="12pt" font-weight="bold" space-before="5mm" space-after="2mm">3 Staff</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-113</fo:marker><fo:inline font-weight="bold">E-113. </fo:inline>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-114</fo:marker><fo:inline font-weight="bold">E-114. </fo:inline>System did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the.</fo:block>
+      </fo:block>
+      <fo:block>
+        <fo:marker marker-class-name="section">4 Outlook</fo:marker>
+        <fo:block font-size="12pt" font-weight="bold" space-before="5mm" space-after="2mm">4 Outlook</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-115</fo:marker><fo:inline font-weight="bold">E-115. </fo:inline>The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-116</fo:marker><fo:inline font-weight="bold">E-116. </fo:inline>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-117</fo:marker><fo:inline font-weight="bold">E-117. </fo:inline>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-118</fo:marker><fo:inline font-weight="bold">E-118. </fo:inline>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-119</fo:marker><fo:inline font-weight="bold">E-119. </fo:inline>System did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-120</fo:marker><fo:inline font-weight="bold">E-120. </fo:inline>The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-121</fo:marker><fo:inline font-weight="bold">E-121. </fo:inline>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-122</fo:marker><fo:inline font-weight="bold">E-122. </fo:inline>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-123</fo:marker><fo:inline font-weight="bold">E-123. </fo:inline>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-124</fo:marker><fo:inline font-weight="bold">E-124. </fo:inline>System did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-125</fo:marker><fo:inline font-weight="bold">E-125. </fo:inline>The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review.</fo:block>
+        <fo:block space-after="2mm"><fo:marker marker-class-name="entry">E-126</fo:marker><fo:inline font-weight="bold">E-126. </fo:inline>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries.</fo:block>
+      </fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

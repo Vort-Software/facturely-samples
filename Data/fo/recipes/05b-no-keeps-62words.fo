@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Arial" font-size="9pt" xml:lang="en">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="page" page-width="148mm" page-height="210mm" margin="10mm 14mm">
+      <fo:region-body margin-bottom="10mm"/>
+      <fo:region-after extent="7mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="page">
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block font-size="8pt" text-align="center">Page <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-size="12pt" font-weight="bold" space-before="4mm" space-after="2mm">Section 1</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to.</fo:block>
+      <fo:block border="0.5pt solid #808080" padding="2mm" space-after="3mm">
+        <fo:block font-weight="bold">Summary 1</fo:block>
+        <fo:block>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team.</fo:block>
+        <fo:block>Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team.</fo:block>
+      </fo:block>
+      <fo:block font-size="12pt" font-weight="bold" space-before="4mm" space-after="2mm">Section 2</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse.</fo:block>
+      <fo:block border="0.5pt solid #808080" padding="2mm" space-after="3mm">
+        <fo:block font-weight="bold">Summary 2</fo:block>
+        <fo:block>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and.</fo:block>
+        <fo:block>Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and.</fo:block>
+      </fo:block>
+      <fo:block font-size="12pt" font-weight="bold" space-before="4mm" space-after="2mm">Section 3</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">The team closed the review of open orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Orders and moved two deliveries to the next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries.</fo:block>
+      <fo:block space-after="2mm" widows="1" orphans="1">Next month while the warehouse counted stock again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month while the warehouse.</fo:block>
+      <fo:block border="0.5pt solid #808080" padding="2mm" space-after="3mm">
+        <fo:block font-weight="bold">Summary 3</fo:block>
+        <fo:block>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month.</fo:block>
+        <fo:block>Again because the numbers in the old system did not match the shelf labels the team closed the review of open orders and moved two deliveries to the next month.</fo:block>
+      </fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>
