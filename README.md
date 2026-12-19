@@ -219,6 +219,8 @@ The library itself sets no garbage collector options - the host decides. Without
 
 Articles by the Facturely team on the formats and PDF features these samples use:
 
+- [Turn XRechnung, ZUGFeRD and Peppol invoices into readable PDFs in .NET](https://dev.to/facturely_team/turn-xrechnung-zugferd-and-peppol-invoices-into-readable-pdfs-in-net-7l1):
+  a walk-through of the same API these samples use: UBL / CII to PDF, PDF/A-3 and Factur-X / ZUGFeRD in a few lines of C#.
 - [XRechnung, ZUGFeRD, Factur-X, Peppol: what is the difference, and which PDF do you need?](https://blog.facturely.io/xrechnung-zugferd-factur-x-peppol-what-is-the-difference-and-which-pdf-do-you-need):
   the standards behind the invoice samples, and which output format (`pdfa-3b+xml`, `facturx`, ...) fits which invoice.
 - [Accessible invoices: what PDF/UA actually requires, and how to check it](https://blog.facturely.io/accessible-invoices-what-pdf-ua-actually-requires-and-how-to-check-it):
