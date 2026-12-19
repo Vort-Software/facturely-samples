@@ -48,6 +48,7 @@ next to the Start button).
 | `11-Resources` | Trust and resources: an FO with an image next to it, FO bytes + `ResourcesPath`, an FO reaching out of its folder (User vs BuiltIn), a client's template with its logo, an SVG logo as a `data:` URI parameter, `DefaultTrust` |
 | `12-EngineSettings` | XSL-FO engine settings (`EngineSettings`): the list with defaults and values (`GetEngineSettings`); each setting applied to a small FO file in `Data/fo/settings`, the default and the changed PDF side by side; service-wide settings and a call overriding them; what is refused and how |
 | `13-ZugferdCsharp` | The XML comes from ZUGFeRD-csharp (deprecated on nuget.org since December 2026), the PDF from Facturely: a CII invoice to ZUGFeRD / Factur-X, an XRechnung (UBL) to PDF/A-3b with the XML inside. Your `InvoiceDescriptor` code stays as it is |
+| `15-ReproduciblePdf` | Same input, same bytes: two runs with the current time differ, two runs with `FixedCreationTime` (or `SOURCE_DATE_EPOCH`) are byte-identical; a golden-file check (`--update-golden`) that catches a changed input; `pdfsame.py` compares two PDFs with the `/ID` masked |
 
 The web sample: `cd 09-WebApi`, `dotnet run`, then for example
 

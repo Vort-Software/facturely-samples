@@ -13,13 +13,15 @@ static class Sample
 	/// caches compiled templates); in ASP.NET Core register it as a singleton (see the WebApi sample).
 	/// </summary>
 	/// <param name="args">Command line: --license KEY, --fonts DIR, --out DIR (all optional).</param>
-	public static FacturelyService CreateService(string[] args, TimeSpan? timeout = null, TemplateTrust defaultTrust = TemplateTrust.User)
+	/// <param name="configure">Optional: changes more options before the service is created (e.g. FixedCreationTime).</param>
+	public static FacturelyService CreateService(string[] args, TimeSpan? timeout = null, TemplateTrust defaultTrust = TemplateTrust.User,
+		Action<FacturelyOptions> configure = null)
 	{
 		string license = Option(args, "--license") ?? Environment.GetEnvironmentVariable("FACTURELY_LICENSE");
 		string fonts = Option(args, "--fonts") ?? Environment.GetEnvironmentVariable("FACTURELY_FONTS") ?? DefaultFonts();
 		outDir = Path.GetFullPath(Option(args, "--out") ?? "out");
 		Directory.CreateDirectory(outDir);
-		var service = new FacturelyService(new FacturelyOptions
+		var options = new FacturelyOptions
 		{
 			// Without a key (or with an invalid / expired one) a PDF is the evaluation output (page images with a trial mark, at most
 			// 3 pages); previews and PNG pages carry an evaluation watermark.
@@ -30,7 +32,9 @@ static class Sample
 			// Trust of templates and XSL-FO / SVG documents whose call does not name one. Keep User (the sandbox) unless the
 			// service never sees content from end users.
 			DefaultTrust = defaultTrust,
-		});
+		};
+		configure?.Invoke(options);
+		var service = new FacturelyService(options);
 		evaluation = service.Evaluation;
 		Console.WriteLine("license: " + (service.Evaluation ? "EVALUATION (watermark)" : "edition " + service.Edition) +
 			(service.LicenseExpires.HasValue && service.LicenseExpires.Value != DateTime.MaxValue

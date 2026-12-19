@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Arial" font-size="10pt" xml:lang="en">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A4" page-width="210mm" page-height="297mm" margin="20mm">
+      <fo:region-body margin-bottom="12mm"/>
+      <fo:region-after extent="8mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="A4">
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block font-size="8pt" text-align="end">Page <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block><fo:external-graphic src="logo.png" content-width="40mm"/></fo:block>
+      <fo:block font-size="18pt" font-weight="bold" space-before="6mm">Monthly report R-2026-12</fo:block>
+      <fo:block space-after="4mm">Northwind Labs, period 01.12.2026 - 31.12.2026</fo:block>
+      <fo:table width="100%" table-layout="fixed" border-bottom="0.5pt solid black">
+        <fo:table-column column-width="60%"/>
+        <fo:table-column column-width="20%"/>
+        <fo:table-column column-width="20%"/>
+        <fo:table-header font-weight="bold" border-bottom="0.5pt solid black">
+          <fo:table-row>
+            <fo:table-cell><fo:block>Item</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">Hours</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">Amount</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-header>
+        <fo:table-body>
+          <fo:table-row>
+            <fo:table-cell><fo:block>Consulting</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">12</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">1,440.00</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell><fo:block>Code review</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">5</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">600.00</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-body>
+      </fo:table>
+      <fo:block text-align="end" font-weight="bold" space-before="3mm">Total 2,040.00 EUR</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>
