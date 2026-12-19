@@ -215,6 +215,22 @@ The library itself sets no garbage collector options - the host decides. Without
 - Linux: the library is managed code; give a fonts folder. Complex-script line breaking (Thai, Khmer ...) uses Windows services when
   available and a built-in fallback elsewhere.
 
+## Further reading
+
+Articles by the Facturely team on the formats and PDF features these samples use:
+
+- [XRechnung, ZUGFeRD, Factur-X, Peppol: what is the difference, and which PDF do you need?](https://facturely.hashnode.dev/xrechnung-zugferd-factur-x-peppol-what-is-the-difference-and-which-pdf-do-you-need):
+  the standards behind the invoice samples, and which output format (`pdfa-3b+xml`, `facturx`, ...) fits which invoice.
+- [Accessible invoices: what PDF/UA actually requires, and how to check it](https://facturely.hashnode.dev/accessible-invoices-what-pdf-ua-actually-requires-and-how-to-check-it):
+  tags, reading order, alternate text and language; what veraPDF can prove and what still needs a person (`pdfua-1`,
+  `pdfa-3a+ua`, `facturx+ua`).
+- [One layout pass: making large e-invoices render faster without changing a byte](https://medium.com/@facturely/one-layout-pass-making-large-e-invoices-render-faster-without-changing-a-byte-1a614143cbf7):
+  why "Page x of y" made the engine lay out every invoice twice, and how a 10,000-line invoice went from 32 s to under 14 s.
+- [Moving from Apache FOP to .NET: what changes in the PDF](https://dev.to/facturely_team/moving-from-apache-fop-to-net-what-changes-in-the-pdf-591k):
+  what to expect when FOP templates move to a .NET engine; see also the `fo` samples and the XSL-FO engine settings above.
+
+More on the [Facturely blog](https://facturely.hashnode.dev).
+
 ## License
 
 The sample code and data in this repository are under the MIT license (`LICENSE`). Facturely.XmlServer itself is commercial software
