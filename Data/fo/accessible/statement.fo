@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A small XSL-FO document written for accessible output (PDF/UA-1, PDF/UA-2, PDF/A-3a + PDF/UA-1). What it adds for a screen
+     reader, beyond plain XSL-FO:
+       xml:lang on fo:root               the document language
+       fx:document-info name="title"     the document title (shown by the viewer instead of the file name)
+       fx:pdftag="H1" / "H2"             heading roles on blocks that only look like headings
+       fx:alttext                        alternate text of the logo and the payment QR code
+       fo:table-header                   header cells (TH) of the table
+       fo:list-block                     a real list (L / LI / Lbl / LBody)
+       fo:basic-link                     a link with its text
+     Running header and footer (fo:static-content) become artifacts: a screen reader skips them. All names are invented. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" xmlns:fx="http://www.facturely.io/names/XSL/Extensions"
+    font-family="Arial" font-size="10.5pt" xml:lang="en">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="A4" page-width="210mm" page-height="297mm" margin="15mm 20mm">
+      <fo:region-body margin-top="20mm" margin-bottom="14mm"/>
+      <fo:region-before extent="15mm"/>
+      <fo:region-after extent="10mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:declarations>
+    <fx:document-info name="title" value="Statement R-2026-12, Northwind Labs"/>
+    <fx:document-info name="author" value="Northwind Labs GmbH"/>
+    <fx:document-info name="subject" value="Monthly statement for December 2026"/>
+  </fo:declarations>
+  <fo:page-sequence master-reference="A4">
+    <fo:static-content flow-name="xsl-region-before">
+      <fo:block font-size="8pt" color="#555555" border-bottom="0.5pt solid #1F4E79" padding-bottom="1mm">Northwind Labs GmbH · Statement R-2026-12</fo:block>
+    </fo:static-content>
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block font-size="8pt" color="#555555" text-align="end">Page <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block><fo:external-graphic src="logo.png" content-width="40mm" fx:alttext="Northwind Labs logo"/></fo:block>
+      <fo:block fx:pdftag="H1" font-size="18pt" font-weight="bold" color="#1F4E79" space-before="6mm" space-after="3mm">Statement R-2026-12</fo:block>
+      <fo:block space-after="4mm">Contoso Retail SARL, 12 rue des Exemples, 69002 Lyon. Period 1 to 31 December 2026. Thank you
+        for working with us this year; below are the services of the month and how to pay.</fo:block>
+
+      <fo:block fx:pdftag="H2" font-size="13pt" font-weight="bold" color="#1F4E79" space-before="4mm" space-after="2mm">Services</fo:block>
+      <fo:table width="100%" table-layout="fixed" border-bottom="0.5pt solid #1F4E79">
+        <fo:table-column column-width="60%"/>
+        <fo:table-column column-width="20%"/>
+        <fo:table-column column-width="20%"/>
+        <fo:table-header font-weight="bold" border-bottom="0.5pt solid #1F4E79">
+          <fo:table-row>
+            <fo:table-cell><fo:block>Service</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">Hours</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">Amount (EUR)</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-header>
+        <fo:table-body>
+          <fo:table-row>
+            <fo:table-cell><fo:block>Consulting</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">12</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">1,440.00</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell><fo:block>Code review</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">5</fo:block></fo:table-cell>
+            <fo:table-cell><fo:block text-align="end">600.00</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-body>
+      </fo:table>
+      <fo:block text-align="end" font-weight="bold" space-before="2mm">Total 2,040.00 EUR</fo:block>
+
+      <fo:block fx:pdftag="H2" font-size="13pt" font-weight="bold" color="#1F4E79" space-before="6mm" space-after="2mm">How to pay</fo:block>
+      <fo:list-block provisional-distance-between-starts="6mm" provisional-label-separation="2mm">
+        <fo:list-item space-after="1mm">
+          <fo:list-item-label end-indent="label-end()"><fo:block>•</fo:block></fo:list-item-label>
+          <fo:list-item-body start-indent="body-start()"><fo:block>Bank transfer to IBAN DE89 3704 0044 0532 0130 00, reference R-2026-12.</fo:block></fo:list-item-body>
+        </fo:list-item>
+        <fo:list-item space-after="1mm">
+          <fo:list-item-label end-indent="label-end()"><fo:block>•</fo:block></fo:list-item-label>
+          <fo:list-item-body start-indent="body-start()"><fo:block>Scan the payment QR code below with your banking app.</fo:block></fo:list-item-body>
+        </fo:list-item>
+        <fo:list-item>
+          <fo:list-item-label end-indent="label-end()"><fo:block>•</fo:block></fo:list-item-label>
+          <fo:list-item-body start-indent="body-start()"><fo:block>Payment is due by 15 January 2027.</fo:block></fo:list-item-body>
+        </fo:list-item>
+      </fo:list-block>
+      <fo:block space-before="3mm"><fo:external-graphic content-width="28mm"
+          src="data:application/vnd.facturely-barcode;type=QR,BCD%0A002%0A1%0ASCT%0A%0ANorthwind%20Labs%20GmbH%0ADE89370400440532013000%0AEUR2040.00%0A%0A%0AR-2026-12"
+          fx:alttext="Payment QR code (EPC / GiroCode): 2,040.00 EUR to Northwind Labs GmbH, IBAN DE89 3704 0044 0532 0130 00, reference R-2026-12"/></fo:block>
+
+      <fo:block space-before="5mm">Questions about this statement? See
+        <fo:basic-link external-destination="url('https://www.example.com/support')" color="#1F4E79" text-decoration="underline">our support page</fo:basic-link>.</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>
