@@ -6,6 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- the recipes below were checked on this release (Page x of y, retrieve-marker + leader, page-position last) -->
+    <PackageReference Update="Facturely.XmlServer" Version="1.0.5" />
     <None Include="fop.xconf" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

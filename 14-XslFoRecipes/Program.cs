@@ -1,7 +1,7 @@
 // XSL-FO recipes for multi-page reports: running headers (fo:marker / fo:retrieve-marker), "continued" captions and running
 // subtotals (fo:retrieve-table-marker), repeated table headers, Page x of y, first / last / blank page masters, keeps.
 // The FO files are in Data/fo/recipes (A5 pages, Arial); each one renders to out/<name>.pdf. They go with the article
-// "Running headers, continued tables and Page x of y in XSL-FO" (https://blog.facturely.io).
+// "Running headers, continued tables and Page x of y in XSL-FO" (https://blog.facturely.io). Checked on Facturely.XmlServer 1.0.5.
 //
 //   dotnet run [-- --license KEY --fonts DIR --out DIR]
 //
@@ -24,6 +24,7 @@ var recipes = new (string File, string What)[]
 	("02b-omit-header-at-break.fo",   "3. table-omit-header-at-break=\"true\": the header only at the start of the table"),
 	("03-page-x-of-y.fo",             "4. Page x of y: fo:page-number-citation-last on the page-sequence (and fo:page-number-citation)"),
 	("04-page-masters.fo",            "5. first / rest / last / blank page masters, force-page-count=\"even\""),
+	("04d-last-on-forced-page.fo",    "5. force-page-count=\"even\" without a blank alternative: the added page is the last page and gets the last master"),
 	("04b-one-page-without-only.fo",  "5. a one-page document without a page-position=\"only\" master"),
 	("04c-one-page-with-only.fo",     "5. a one-page document with a page-position=\"only\" master"),
 	("05-keeps.fo",                   "6. keep-with-next on the headings, keep-together on the summary boxes"),
