@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns="http://docbook.org/ns/docbook" version="5.0" xml:lang="en">
+  <info>
+    <title>Converting DocBook to PDF in .NET</title>
+    <subtitle>A spike with Facturely.XmlServer</subtitle>
+    <author>
+      <personname><firstname>Jane</firstname><surname>Doe</surname></personname>
+    </author>
+    <pubdate>2026-12-22</pubdate>
+    <abstract>
+      <para>A short DocBook 5 article used to prove that the classic DocBook XSL
+      stylesheets produce valid XSL-FO under .NET, which Facturely.XmlServer then
+      renders to PDF.</para>
+    </abstract>
+  </info>
+
+  <section xml:id="intro">
+    <title>Introduction</title>
+    <para>DocBook is an XML vocabulary for technical documentation. The usual way
+    to make a PDF is to transform the document into <acronym>XSL-FO</acronym> with
+    the DocBook XSL stylesheets and then format the FO with an engine such as
+    Apache FOP. This article demonstrates the same pipeline without FOP.</para>
+    <para>The pipeline has two stages:</para>
+    <itemizedlist>
+      <listitem><para>Transform DocBook XML into XSL-FO (DocBook XSL 1.79.2).</para></listitem>
+      <listitem><para>Render the XSL-FO to PDF (Facturely.XmlServer).</para></listitem>
+    </itemizedlist>
+  </section>
+
+  <section xml:id="features">
+    <title>A few DocBook features</title>
+    <para>The paragraph above already shows an <emphasis>inline</emphasis> emphasis
+    and an <emphasis role="bold">acronym</emphasis>. Below are an ordered list, a
+    table and a code listing.</para>
+
+    <orderedlist>
+      <listitem><para>First the stylesheet is loaded in full trust.</para></listitem>
+      <listitem><para>Then the transform runs.</para></listitem>
+      <listitem><para>Finally the FO is rendered.</para></listitem>
+    </orderedlist>
+
+    <table xml:id="formats">
+      <title>Output formats</title>
+      <tgroup cols="2">
+        <thead>
+          <row><entry>Format</entry><entry>Use</entry></row>
+        </thead>
+        <tbody>
+          <row><entry>PDF</entry><entry>General distribution</entry></row>
+          <row><entry>PDF/A-3</entry><entry>Long-term archiving</entry></row>
+          <row><entry>PDF/UA</entry><entry>Accessibility</entry></row>
+        </tbody>
+      </tgroup>
+    </table>
+
+    <para>A code listing:</para>
+    <programlisting language="csharp">var service = new FacturelyService(options);
+var result = await service.ConvertDocumentAsync(fo, InputKind.Fo);
+File.WriteAllBytes("article.pdf", result.Pdf);</programlisting>
+  </section>
+
+  <section xml:id="image">
+    <title>An image</title>
+    <para>DocBook figures become <code>fo:external-graphic</code>:</para>
+    <figure>
+      <title>A small raster image</title>
+      <mediaobject>
+        <imageobject>
+          <imagedata fileref="logo.png" width="96px"/>
+        </imageobject>
+      </mediaobject>
+    </figure>
+  </section>
+
+  <section xml:id="conclusion">
+    <title>Conclusion</title>
+    <para>Classic DocBook XSL runs on .NET and produces valid XSL-FO, which
+    Facturely.XmlServer renders to PDF &#8212; no Java toolchain required.</para>
+  </section>
+</article>

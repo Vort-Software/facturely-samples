@@ -3,3 +3,5 @@ obj/
 out/
 .vs/
 packages/*.nupkg
+# DocBook XSL distribution, fetched by the 18-DocBook sample at build time (see its README)
+docbook-xsl/

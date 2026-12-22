@@ -151,6 +151,7 @@ Every template and every XSL-FO / SVG document runs with a trust level:
 | `TemplateTrust.BuiltIn` | the built-in templates, your own reviewed templates and documents | any path | as the engine | yes |
 | `TemplateTrust.User` + `ResourcesPath` | content from your users, with their own images / logos | only inside that folder (no `..`, no links out, no other absolute or UNC paths) | no | yes |
 | `TemplateTrust.User`, no folder | content from your users | none | no | yes |
+| `18-DocBook` | DocBook -> PDF with no Java toolchain: run the classic DocBook XSL 1.79.2 stylesheets (MIT) with .NET `XslCompiledTransform` in full trust (`xsl:import`, `document()`, and `exsl:node-set` - which .NET implements natively, so no extension object), then render the XSL-FO with Facturely.XmlServer. A DocBook 5 article to PDF and PDF/A-3b; the keep-together nuance of formal tables and `fo-input/keep-together-overflow` (break vs overflow). The stylesheets are downloaded at build time (see `18-DocBook/README.md`) |
 
 User templates additionally get no `document()`, no `xsl:include` / `xsl:import`, no scripts or extension objects (except the invoice
 formatter), and time / recursion limits. DTDs and external entities of any input XML are never read. What the sandbox refuses comes

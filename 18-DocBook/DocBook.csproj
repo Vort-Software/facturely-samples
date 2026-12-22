@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>DocBook</AssemblyName>
+    <!-- Facturely.XmlServer comes from Directory.Build.props as "1.*" (the newest released 1.x), like every
+         other sample. Pin an exact version in your own project. -->
+    <DocBookXslVersion>1.79.2</DocBookXslVersion>
+    <DocBookXslDir>$(MSBuildProjectDirectory)\docbook-xsl</DocBookXslDir>
+  </PropertyGroup>
+
+  <!-- The DocBook XSL stylesheets (MIT licence) are a 50 MB, multi-thousand-file distribution: too big to
+       commit. This target downloads them once, into ./docbook-xsl (git-ignored), before the build. The whole
+       distribution is kept because the fo/ entry point imports common/, params/, lib/ and highlighting/ and
+       reads the gentext locale files (common/*.xml) at run time through document(). Delete the folder to
+       re-fetch. Offline? Set the DOCBOOK_XSL environment variable to your own copy (see the README). -->
+  <Target Name="FetchDocBookXsl" BeforeTargets="BeforeBuild"
+          Condition="!Exists('$(DocBookXslDir)\docbook-xsl-$(DocBookXslVersion)\fo\docbook.xsl') AND '$(DOCBOOK_XSL)' == ''">
+    <Message Importance="high" Text="Fetching DocBook XSL $(DocBookXslVersion) (~26 MB) into $(DocBookXslDir) ..." />
+    <DownloadFile SourceUrl="https://github.com/docbook/xslt10-stylesheets/releases/download/release/$(DocBookXslVersion)/docbook-xsl-$(DocBookXslVersion).zip"
+                  DestinationFolder="$(DocBookXslDir)" Retries="2">
+      <Output TaskParameter="DownloadedFile" PropertyName="_DocBookXslZip" />
+    </DownloadFile>
+    <Unzip SourceFiles="$(_DocBookXslZip)" DestinationFolder="$(DocBookXslDir)" />
+    <Message Importance="high" Text="DocBook XSL ready: $(DocBookXslDir)\docbook-xsl-$(DocBookXslVersion)" />
+  </Target>
+
+</Project>
