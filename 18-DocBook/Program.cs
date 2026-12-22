@@ -13,8 +13,8 @@
 //   2. XSL-FO -> PDF, with Facturely.XmlServer (the FoSvg and XslFoRecipes samples show this stage).
 //
 // It also shows a DocBook typesetting nuance: the stylesheets mark a formal table (a <table> with a
-// <title>) keep-together.within-column="always", and how fo-input/keep-together-overflow behaves on a
-// table that is taller than a page. See the README for the full story (and a known limitation).
+// <title>) keep-together.within-column="auto", so a long table splits cleanly across pages. See the
+// README for how that relates to the fo-input/keep-together-overflow engine setting.
 //
 //   dotnet run [-- --license KEY --fonts DIR --out DIR --docbook-xsl DIR]
 //
@@ -68,29 +68,29 @@ foreach (string format in new[] { "pdf", "pdfa-3b" })
     Sample.Expect(r.Success, "the DocBook article converts to " + format);
 }
 
-// --- 2. keep-together on formal tables, and fo-input/keep-together-overflow ---------------------
-// The DocBook stylesheets put keep-together.within-column="always" on a formal table (a <table> with a
-// <title>). A table taller than one page cannot be kept together; the engine setting
-// fo-input/keep-together-overflow decides what a kept-together block does then:
-//   "break"    (default) - split it so no content is lost;
-//   "overflow"           - keep it whole and let it run past the bottom of the column (XSL 1.1 section 4.8).
-// A MULTI-ROW table has row boundaries to break at, so with either value it is split between rows and
-// keeps every row (the same as Antenna House and Apache FOP) - the two PDFs come out the same. The
-// "overflow" value changes an ATOMIC kept-together block that has no inner break point; the
-// 12-EngineSettings sample shows that difference on a single tall paragraph.
-Sample.Title("keep-together: a formal table taller than a page keeps every row (break vs overflow)");
+// --- 2. keep-together: a formal table splits cleanly across pages ------------------------------
+// The DocBook stylesheets mark a formal table (a <table> with a <title>) keep-together.within-column="auto"
+// (table.properties in the stylesheets overrides the "always" that other formal objects get), so a long
+// table is split between rows across pages and every row is kept - exactly what you want for a table that
+// cannot fit on one page. (The one-line table caption is kept with its table, keep-with-next="always".)
+// This is separate from the engine setting fo-input/keep-together-overflow ("break" / "overflow"), which
+// decides what an ATOMIC kept-together block - one marked keep-together="always" with no inner break point,
+// taller than a whole column - does: "break" splits it, "overflow" keeps it whole and lets it run past the
+// bottom (XSL 1.1 section 4.8). The 12-EngineSettings sample demonstrates that on a single tall paragraph;
+// a multi-row table has row boundaries to break at, so the setting does not change it (both PDFs are equal).
+Sample.Title("keep-together: a formal table taller than a page splits cleanly and keeps every row");
 byte[] tallFo = ToFo(Sample.DataFile(Path.Combine("docbook", "keep-together-tall.xml")));
-Sample.Expect(Encoding.UTF8.GetString(tallFo).Contains("keep-together.within-column=\"always\""),
-    "the stylesheets put keep-together.within-column=\"always\" on the formal table");
+Sample.Expect(Encoding.UTF8.GetString(tallFo).Contains("keep-together.within-column=\"auto\""),
+    "the stylesheets mark the formal table keep-together.within-column=\"auto\" (splittable, as DocBook intends)");
 ConvertResult tallBreak = await ToPdf(tallFo);                                                           // default: break
 ConvertResult tallOver = await ToPdf(tallFo, "pdf", new Dictionary<string, string> { ["fo-input/keep-together-overflow"] = "overflow" });
-if (Sample.Report("break (default)", tallBreak)) Sample.Write("keep-together-tall-break.pdf", tallBreak.Pdf);
-if (Sample.Report("overflow", tallOver)) Sample.Write("keep-together-tall-overflow.pdf", tallOver.Pdf);
+if (Sample.Report("default", tallBreak)) Sample.Write("keep-together-tall-break.pdf", tallBreak.Pdf);
+if (Sample.Report("overflow setting", tallOver)) Sample.Write("keep-together-tall-overflow.pdf", tallOver.Pdf);
 if (tallBreak.Success && tallOver.Success)
 {
     int pb = FacturelyService.GetPageCount(tallBreak.Pdf), po = FacturelyService.GetPageCount(tallOver.Pdf);
-    Console.WriteLine($"  pages: break={pb}, overflow={po} - equal for a multi-row table: split between rows either way, all 70 rows kept.");
-    Sample.Expect(tallBreak.Success && pb > 1, "the tall table converts and keeps every row across pages (break mode)");
+    Console.WriteLine($"  pages: {pb}, all 70 rows kept. The keep-together-overflow setting does not change an \"auto\" table (break={pb}, overflow={po}).");
+    Sample.Expect(tallBreak.Success && pb > 1, "the tall table converts and keeps every row across pages");
 }
 
 return Sample.ExitCode;

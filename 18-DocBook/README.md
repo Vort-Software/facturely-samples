@@ -74,22 +74,23 @@ files through `document()` at run time, so a minimal subset is fragile.
 
 ## A DocBook typesetting nuance: keep-together on formal tables
 
-The DocBook stylesheets mark a **formal table** (a `<table>` with a `<title>`) `keep-together.within-column="always"`.
-When such a table is **taller than a page** it cannot be kept together, and the engine setting
-`fo-input/keep-together-overflow` decides what a kept-together block does then:
+The DocBook stylesheets mark a **formal table** (a `<table>` with a `<title>`) `keep-together.within-column="auto"`
+(their `table.properties` attribute-set overrides the `"always"` that other formal objects get). That is deliberate: a
+table too tall for one page is **split between rows** across pages, so every row is kept — which is what you want.
+(The one-line caption is kept with its table, via `keep-with-next="always"`.) `keep-together-tall.xml` in this sample
+shows a 70-row formal table splitting cleanly over several pages.
+
+This is separate from the engine setting `fo-input/keep-together-overflow`, which decides what an **atomic**
+kept-together block — one marked `keep-together="always"` with no inner break point and taller than a whole column —
+does when it cannot fit:
 
 - `"break"` (**default**) — split it so no content is lost;
 - `"overflow"` — keep it whole and let it run past the bottom of the column (XSL 1.1 §4.8).
 
-A **multi-row** table has row boundaries to break at, so it is split between rows and keeps every row with **either**
-value — the two PDFs come out the same (this matches Antenna House and Apache FOP). The `"overflow"` value changes an
-**atomic** kept-together block that has no inner break point; the `12-EngineSettings` sample shows that difference on a
-single tall paragraph. `keep-together-tall.xml` in this sample demonstrates the table case (both values, 70 rows kept).
-
-> **Known limitation.** A *short* formal table that would fit whole on the next page is currently **split** at the bottom
-> of the current page (its title, header and first row are placed, the rest moves on) rather than being moved **whole**,
-> which is what Antenna House and FOP do for `keep-together="always"`. This is being tracked; this sample does not rely on
-> the whole-table move.
+The engine honours `keep-together="always"` the normal way too: a block small enough to fit on the next page is moved
+there **whole** rather than split. A multi-row table has row boundaries to break at, so this setting does not change it
+(the two PDFs come out the same); the `12-EngineSettings` sample demonstrates the `break`/`overflow` difference on a
+single tall paragraph.
 
 ## Files
 
@@ -98,7 +99,7 @@ single tall paragraph. `keep-together-tall.xml` in this sample demonstrates the 
 | `Program.cs` | The two-stage pipeline and the keep-together demo |
 | `DocBook.csproj` | Builds the sample and fetches DocBook XSL before the build |
 | `../Data/docbook/article.xml` | A small DocBook 5 article (title, sections, lists, a formal table, a code listing, an image) |
-| `../Data/docbook/keep-together-tall.xml` | A formal table taller than a page (keep-together, break vs overflow) |
+| `../Data/docbook/keep-together-tall.xml` | A formal table taller than a page (splits cleanly across pages, every row kept) |
 | `../Data/docbook/logo.png` | The image the article references |
 
 ## Licence
