@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CFDI 4.0 - comprobante de Ingreso, un concepto, IVA 16% trasladado, pago PUE por transferencia. -->
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4"
+    xmlns:tfd="http://www.sat.gob.mx/TimbreFiscalDigital"
+    Version="4.0" Serie="F" Folio="1024" Fecha="2026-12-15T10:30:00"
+    Sello="k8rC2mXwq0pLb7nJ4fHs6TgV9dYz1aQeRtUoI3pMwNvBcXsDfGhJkLmNpQrStUvWxYz0123456789AbCdEfGhIjKlMnOpQrStUvWxYz9876543210ZyXwVuTsRqPoNmLkJiHgFeDcBa1q2w3e4r5t6y7u8iOpAsDfGhJkLzXcVbNm0kQ4wE8rT2yU6iO0pLsKdJfHgNbVcXzMwErTyUiOpAsDfGhJkL7HsK9dQ2z"
+    FormaPago="03" NoCertificado="30001000000500003416"
+    Certificado="MIIF..." SubTotal="10000.00" Moneda="MXN" Total="11600.00"
+    TipoDeComprobante="I" Exportacion="01" MetodoPago="PUE" LugarExpedicion="65000">
+  <cfdi:Emisor Rfc="EKU9003173C9" Nombre="ESCUELA KEMPER URGATE SA DE CV" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="URE180429TM6" Nombre="UNIVERSIDAD ROBOTICA ESPANOLA"
+      DomicilioFiscalReceptor="65000" RegimenFiscalReceptor="601" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="43211508" NoIdentificacion="CPU-DESK-01" Cantidad="2"
+        ClaveUnidad="H87" Unidad="Pieza" Descripcion="Computadora de escritorio Core i7, 16 GB RAM"
+        ValorUnitario="5000.00" Importe="10000.00" ObjetoImp="02">
+      <cfdi:Impuestos>
+        <cfdi:Traslados>
+          <cfdi:Traslado Base="10000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="1600.00"/>
+        </cfdi:Traslados>
+      </cfdi:Impuestos>
+    </cfdi:Concepto>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="1600.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="10000.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="1600.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+  <cfdi:Complemento>
+    <tfd:TimbreFiscalDigital Version="1.1" UUID="9D81C696-0401-4F85-B703-6E0D3AFD6056"
+        FechaTimbrado="2026-12-15T10:30:45" RfcProvCertif="SAT970701NN3"
+        SelloCFD="k8rC2mXwq0pLb7nJ4fHs6TgV9dYz1aQeRtUoI3pMwNvBcXsDfGhJkLmNpQrStUvWxYz0123456789AbCdEfGhIjKlMnOpQrStUvWxYz9876543210ZyXwVuTsRqPoNmLkJiHgFeDcBa1q2w3e4r5t6y7u8iOpAsDfGhJkLzXcVbNm0kQ4wE8rT2yU6iO0pLsKdJfHgNbVcXzMwErTyUiOpAsDfGhJkL7HsK9dQ2z"
+        NoCertificadoSAT="00001000000504465028"
+        SelloSAT="aB9cD8eF7gH6iJ5kL4mN3oP2qR1sT0uVwXyZ9876543210abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789zZyYxXwWvVuUtTsSrRqQpPoOnNmMlLkKjJiIhHgGfFeEdDcCbBaA1234567890QwErTyUiOpLkJhGfDsZxCvBnMqAzWsXeDcRfVtGbNhYuJm"/>
+  </cfdi:Complemento>
+</cfdi:Comprobante>

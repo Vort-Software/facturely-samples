@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>EInvoiceFormats</AssemblyName>
+    <!-- The built-in FatturaPA / CFDI / NF-e / KSeF FA(3) templates this sample uses were added in Facturely.XmlServer 1.4.0,
+         so the package is pinned to 1.4.0 (Directory.Build.props references Version="$(FacturelyXmlServerVersion)"). -->
+    <FacturelyXmlServerVersion>1.4.0</FacturelyXmlServerVersion>
+  </PropertyGroup>
+
+</Project>

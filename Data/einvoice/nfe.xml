@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00">
+  <NFe>
+    <infNFe Id="NFe35241114200166000187550010000000110000000117" versao="4.00">
+      <ide>
+        <cUF>35</cUF>
+        <cNF>00000011</cNF>
+        <natOp>Venda de mercadoria adquirida de terceiros</natOp>
+        <mod>55</mod>
+        <serie>1</serie>
+        <nNF>11</nNF>
+        <dhEmi>2026-11-18T10:30:00-03:00</dhEmi>
+        <dhSaiEnt>2026-11-18T14:00:00-03:00</dhSaiEnt>
+        <tpNF>1</tpNF>
+        <idDest>1</idDest>
+        <cMunFG>3550308</cMunFG>
+        <tpImp>1</tpImp>
+        <tpEmis>1</tpEmis>
+        <cDV>7</cDV>
+        <tpAmb>1</tpAmb>
+        <finNFe>1</finNFe>
+        <indFinal>1</indFinal>
+        <indPres>1</indPres>
+        <procEmi>0</procEmi>
+        <verProc>Facturely 1.0</verProc>
+      </ide>
+      <emit>
+        <CNPJ>14200166000187</CNPJ>
+        <xNome>Comercial Aurora Ltda</xNome>
+        <xFant>Aurora Distribuidora</xFant>
+        <enderEmit>
+          <xLgr>Avenida Paulista</xLgr>
+          <nro>1000</nro>
+          <xCpl>Conjunto 52</xCpl>
+          <xBairro>Bela Vista</xBairro>
+          <cMun>3550308</cMun>
+          <xMun>São Paulo</xMun>
+          <UF>SP</UF>
+          <CEP>01310100</CEP>
+          <cPais>1058</cPais>
+          <xPais>Brasil</xPais>
+          <fone>1133334444</fone>
+        </enderEmit>
+        <IE>114200166110</IE>
+        <CRT>3</CRT>
+      </emit>
+      <dest>
+        <CNPJ>09123456000199</CNPJ>
+        <xNome>Mercado Boa Vista Ltda</xNome>
+        <enderDest>
+          <xLgr>Rua das Flores</xLgr>
+          <nro>245</nro>
+          <xBairro>Centro</xBairro>
+          <cMun>3509502</cMun>
+          <xMun>Campinas</xMun>
+          <UF>SP</UF>
+          <CEP>13010001</CEP>
+          <cPais>1058</cPais>
+          <xPais>Brasil</xPais>
+          <fone>1932225555</fone>
+        </enderDest>
+        <indIEDest>1</indIEDest>
+        <IE>244567890112</IE>
+        <email>compras@boavista.com.br</email>
+      </dest>
+      <det nItem="1">
+        <prod>
+          <cProd>A-100</cProd>
+          <cEAN>7891234567890</cEAN>
+          <xProd>Café torrado e moído premium 500 g</xProd>
+          <NCM>09012100</NCM>
+          <CFOP>5102</CFOP>
+          <uCom>CX</uCom>
+          <qCom>10.0000</qCom>
+          <vUnCom>18.5000</vUnCom>
+          <vProd>185.00</vProd>
+          <cEANTrib>7891234567890</cEANTrib>
+          <uTrib>CX</uTrib>
+          <qTrib>10.0000</qTrib>
+          <vUnTrib>18.5000</vUnTrib>
+          <indTot>1</indTot>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS00>
+              <orig>0</orig>
+              <CST>00</CST>
+              <modBC>3</modBC>
+              <vBC>185.00</vBC>
+              <pICMS>18.00</pICMS>
+              <vICMS>33.30</vICMS>
+            </ICMS00>
+          </ICMS>
+        </imposto>
+      </det>
+      <det nItem="2">
+        <prod>
+          <cProd>B-200</cProd>
+          <cEAN>7899876543210</cEAN>
+          <xProd>Açúcar refinado união 1 kg</xProd>
+          <NCM>17019900</NCM>
+          <CFOP>5102</CFOP>
+          <uCom>PC</uCom>
+          <qCom>20.0000</qCom>
+          <vUnCom>4.2000</vUnCom>
+          <vProd>84.00</vProd>
+          <indTot>1</indTot>
+        </prod>
+        <imposto>
+          <ICMS>
+            <ICMS00>
+              <orig>0</orig>
+              <CST>00</CST>
+              <modBC>3</modBC>
+              <vBC>84.00</vBC>
+              <pICMS>18.00</pICMS>
+              <vICMS>15.12</vICMS>
+            </ICMS00>
+          </ICMS>
+        </imposto>
+        <infAdProd>Lote 2026/221, validade 12/2027.</infAdProd>
+      </det>
+      <total>
+        <ICMSTot>
+          <vBC>269.00</vBC>
+          <vICMS>48.42</vICMS>
+          <vICMSDeson>0.00</vICMSDeson>
+          <vBCST>0.00</vBCST>
+          <vST>0.00</vST>
+          <vProd>269.00</vProd>
+          <vFrete>0.00</vFrete>
+          <vSeg>0.00</vSeg>
+          <vDesc>0.00</vDesc>
+          <vII>0.00</vII>
+          <vIPI>0.00</vIPI>
+          <vPIS>4.44</vPIS>
+          <vCOFINS>20.44</vCOFINS>
+          <vOutro>0.00</vOutro>
+          <vNF>269.00</vNF>
+          <vTotTrib>61.30</vTotTrib>
+        </ICMSTot>
+      </total>
+      <transp>
+        <modFrete>0</modFrete>
+        <transporta>
+          <CNPJ>55666777000122</CNPJ>
+          <xNome>Transportes Rápidos Ltda</xNome>
+          <IE>119998887770</IE>
+          <xEnder>Rodovia Anhanguera km 90</xEnder>
+          <xMun>Jundiaí</xMun>
+          <UF>SP</UF>
+        </transporta>
+        <vol>
+          <qVol>2</qVol>
+          <esp>Caixa de papelão</esp>
+          <marca>Aurora</marca>
+          <nVol>001-002</nVol>
+          <pesoL>22.000</pesoL>
+          <pesoB>23.500</pesoB>
+        </vol>
+      </transp>
+      <cobr>
+        <fat>
+          <nFat>11</nFat>
+          <vOrig>269.00</vOrig>
+          <vDesc>0.00</vDesc>
+          <vLiq>269.00</vLiq>
+        </fat>
+        <dup>
+          <nDup>001</nDup>
+          <dVenc>2026-12-18</dVenc>
+          <vDup>269.00</vDup>
+        </dup>
+      </cobr>
+      <infAdic>
+        <infCpl>Documento emitido por ME optante pelo regime normal. Pagamento em 30 dias.</infCpl>
+        <infAdFisco>Operação sujeita ao regime periódico de apuração.</infAdFisco>
+      </infAdic>
+    </infNFe>
+  </NFe>
+  <protNFe versao="4.00">
+    <infProt>
+      <tpAmb>1</tpAmb>
+      <verAplic>SP_NFE_PL009</verAplic>
+      <chNFe>35241114200166000187550010000000110000000117</chNFe>
+      <dhRecbto>2026-11-18T10:31:12-03:00</dhRecbto>
+      <nProt>135260001112233</nProt>
+      <digVal>abcd1234EFGH5678 ijkl=</digVal>
+      <cStat>100</cStat>
+      <xMotivo>Autorizado o uso da NF-e</xMotivo>
+    </infProt>
+  </protNFe>
+</nfeProc>
